@@ -54,3 +54,98 @@ public void SearchForATextInGoogle()
     }
 }
 ```
+
+Sample test output:
+
+```
+Selenium.AutomatedTests.Core.AutomationScenarioRunFailedException : 
+
+Step 1: Navigating to https://google.com/... : 
+
+Step 2: Waiting until element with #webElementId is visible... : 
+	 Exception on step : Waiting until element with #webElementId is visible... 
+
+ OpenQA.Selenium.WebDriverTimeoutException: Timed out after 15 seconds
+ ---> OpenQA.Selenium.NoSuchElementException: no such element: Unable to locate element: {"method":"css selector","selector":"#webElementId"}
+  (Session info: chrome=97.0.4692.71)
+   at OpenQA.Selenium.WebDriver.UnpackAndThrowOnError(Response errorResponse)
+   at OpenQA.Selenium.WebDriver.Execute(String driverCommandToExecute, Dictionary`2 parameters)
+   at OpenQA.Selenium.WebDriver.FindElement(String mechanism, String value)
+   at OpenQA.Selenium.By.<.ctor>b__11_0(ISearchContext context)
+   at OpenQA.Selenium.By.FindElement(ISearchContext context)
+   at OpenQA.Selenium.WebDriver.FindElement(By by)
+   at SeleniumExtras.WaitHelpers.ExpectedConditions.<>c__DisplayClass7_0.<ElementIsVisible>b__0(IWebDriver driver)
+   at OpenQA.Selenium.Support.UI.DefaultWait`1.Until[TResult](Func`2 condition, CancellationToken token)
+   --- End of inner exception stack trace ---
+   at OpenQA.Selenium.Support.UI.DefaultWait`1.ThrowTimeoutException(String exceptionMessage, Exception lastException)
+   at OpenQA.Selenium.Support.UI.DefaultWait`1.Until[TResult](Func`2 condition, CancellationToken token)
+   at OpenQA.Selenium.Support.UI.DefaultWait`1.Until[TResult](Func`2 condition)
+   at Selenium.AutomatedTests.Core.AutomationScenarioBuilder.<>c__DisplayClass6_0.<WaitUntilVisible>b__0(IWebDriver webDriver)
+```
+
+## Bundling your steps by components/views
+
+Following SRP, **Selenium.AutomatedTests.Core** package provides a way to group your steps by component or view. It's very common to have a collection of steps that interacts with a concrete component of your application.
+
+So to segregate responsabilities and build more maintainable and reusable steps you can create a class to expose component capabilities and use it in tests like that:
+
+
+```csharp
+public class GoogleSearchSteps : SetupSteps
+{
+    private static readonly By SearchBarElementLocator = By.ClassName("gLFyf");
+    private static readonly By AcceptTermsAndConditionsElementLocator = By.ClassName("sy4vM");
+
+    public GoogleSearchSteps(AutomationScenarioBuilder scenarioBuilder) : base(scenarioBuilder)
+    {
+    }
+
+    public void WaitUntilSearchBarIsLoaded()
+    {
+        _scenarioBuilder.WaitUntilVisible(SearchBarElementLocator);
+    }
+
+    public void ClickOnAcceptTermsAndConditions()
+    {
+        _scenarioBuilder
+            .WithStep(
+                description: $"Clicking on accept terms and conditions...",
+                selectionPredicate: webDriver => webDriver.FindElement(AcceptTermsAndConditionsElementLocator),
+                action: webElement => { webElement.Click(); });
+    }
+
+    public void Search(string text)
+    {
+        _scenarioBuilder
+            .WaitUntilVisible(SearchBarElementLocator)
+            .WithStep(
+                description: $"Filling search var with text: {text}",
+                selectionPredicate: webDriver => webDriver.FindElement(SearchBarElementLocator),
+                action: webElement => { webElement.SendKeys(text); })
+            .WithStep(
+                description: $"Executing search...",
+                selectionPredicate: webDriver => webDriver.FindElement(By.ClassName("gLFyfasdasd")),
+                action: webElement => { });
+    }
+}
+```
+
+And using these steps:
+
+```csharp
+[Fact]
+public void SearchForATextInGoogle()
+{
+    RunAutomatedTest(builder =>
+    {
+        builder
+            .NavigateTo("https://google.com")
+            .WithSteps<GoogleSearchSteps>(step =>
+            {
+                step.WaitUntilSearchBarIsLoaded();
+                step.ClickOnAcceptTermsAndConditions();
+                step.Search("This is fine gif");
+            });
+    });
+}
+```
