@@ -8,7 +8,7 @@ Install the web driver: https://www.selenium.dev/documentation/webdriver/getting
 
 ## Getting started
 
-You will need to create a test using the testing framework of you preference, and make the test class inherit from `AutomatedTestBase`. 
+You will need to create a test using the testing framework of your preference, and make the test class inherit from `AutomatedTestBase`. 
 
 > **WIP**: You will need to implement the `ProvideWebDriver()` method in order to set up web driver to interact with on the automation scenario. This way of setting up the web driver still in revision and it's likely to be changed in next releases.
 
