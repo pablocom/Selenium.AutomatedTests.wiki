@@ -12,5 +12,11 @@ You will need to create a test using the testing framework of you preference, an
 
 > **WIP**: You will need to implement the `ProvideWebDriver()` method in order to set up web driver to interact with on the automation scenario. This way of setting up the web driver still in revision and it's likely to be changed in next releases.
 
+```csharp
+public class ExampleScenarios : AutomatedTestBase
+{
+    protected override IWebDriver ProvideWebDriver() => new ChromeDriver();
 
- 
+    // ...
+}
+```
