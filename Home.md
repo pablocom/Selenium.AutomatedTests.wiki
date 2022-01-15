@@ -1,10 +1,10 @@
-**Selenium.AutomatedTests.Core** is a package to easily write maintainable end-to-end tests by writing scenarios in a fluent fashion
+**Selenium.AutomatedTests** is a package to easily write maintainable end-to-end tests by writing scenarios in a fluent fashion
 
 ## Setup
 
 Install the web driver: https://www.selenium.dev/documentation/webdriver/getting_started/install_drivers/
 
-**Selenium.AutomatedTests.Core** has dependencies on [Selenium.WebDriver 4.1.0](https://www.nuget.org/packages/Selenium.WebDriver/4.1.0), [Selenium.Support 4.1.0](https://www.nuget.org/packages/Selenium.Support/4.1.0) and [DotNetSeleniumExtras.WaitHelpers 3.11.0](https://www.nuget.org/packages/DotNetSeleniumExtras.WaitHelpers/3.11.0). By installing this package it will be everything you need to run automation scenarios.
+**Selenium.AutomatedTests** has dependencies on [Selenium.WebDriver 4.1.0](https://www.nuget.org/packages/Selenium.WebDriver/4.1.0), [Selenium.Support 4.1.0](https://www.nuget.org/packages/Selenium.Support/4.1.0) and [DotNetSeleniumExtras.WaitHelpers 3.11.0](https://www.nuget.org/packages/DotNetSeleniumExtras.WaitHelpers/3.11.0). By installing this package it will be everything you need to run automation scenarios.
 
 ## Getting started
 
@@ -80,12 +80,12 @@ Step 2: Waiting until element with #webElementId is visible... :
    at OpenQA.Selenium.Support.UI.DefaultWait`1.ThrowTimeoutException(String exceptionMessage, Exception lastException)
    at OpenQA.Selenium.Support.UI.DefaultWait`1.Until[TResult](Func`2 condition, CancellationToken token)
    at OpenQA.Selenium.Support.UI.DefaultWait`1.Until[TResult](Func`2 condition)
-   at Selenium.AutomatedTests.Core.AutomationScenarioBuilder.<>c__DisplayClass6_0.<WaitUntilVisible>b__0(IWebDriver webDriver)
+   at Selenium.AutomatedTests.AutomationScenarioBuilder.<>c__DisplayClass6_0.<WaitUntilVisible>b__0(IWebDriver webDriver)
 ```
 
 ## Bundling your steps by component/view
 
-Following SRP, **Selenium.AutomatedTests.Core** package provides a way to group your steps by component or view. It's very common to have a collection of steps that interacts with a concrete component of your application.
+Following SRP, **Selenium.AutomatedTests** package provides a way to group your steps by component or view. It's very common to have a collection of steps that interacts with a concrete component of your application.
 
 So to segregate responsabilities and build more maintainable and reusable steps you can create a class to expose component capabilities and use it in tests like that:
 
