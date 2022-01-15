@@ -83,7 +83,7 @@ Step 2: Waiting until element with #webElementId is visible... :
    at Selenium.AutomatedTests.Core.AutomationScenarioBuilder.<>c__DisplayClass6_0.<WaitUntilVisible>b__0(IWebDriver webDriver)
 ```
 
-## Bundling your steps by components/views
+## Bundling your steps by component/view
 
 Following SRP, **Selenium.AutomatedTests.Core** package provides a way to group your steps by component or view. It's very common to have a collection of steps that interacts with a concrete component of your application.
 
