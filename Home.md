@@ -1,1 +1,16 @@
-Welcome to the Selenium.AutomatedTests.Core wiki!
+> This page is an overview of the package documentation and related resources.
+
+**Selenium.AutomatedTests.Core** is a package to easily write maintainable end-to-end tests by writing scenarios in a fluent fashion
+
+## Setup
+
+Install the web driver: https://www.selenium.dev/documentation/webdriver/getting_started/install_drivers/
+
+**Selenium.AutomatedTests.Core** has dependencies on [Selenium.WebDriver 4.1.0](https://www.nuget.org/packages/Selenium.WebDriver/4.1.0), [Selenium.Support 4.1.0](https://www.nuget.org/packages/Selenium.Support/4.1.0) and [DotNetSeleniumExtras.WaitHelpers 3.11.0](https://www.nuget.org/packages/DotNetSeleniumExtras.WaitHelpers/3.11.0). By installing this package it will be everything you need to run automation scenarios.
+
+You will need to create a test using the testing framework of you preference, and make the test class inherit from `AutomatedTestBase`. 
+
+> **WIP**: You will need to implement the `ProvideWebDriver()` method in order to set up web driver to interact with on the automation scenario. This way of setting up the web driver still revision and it's likely to be changed in next releases.
+
+
+ 
