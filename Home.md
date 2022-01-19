@@ -63,7 +63,9 @@ public void SearchForATextInGoogle()
         );
     });
 
-    AutomationScenarioRunner.Run(builder);
+    var testReport = builder.BuildAndRun();
+
+    Assert.False(testReport.HasFailure);
 }
 ```
 
