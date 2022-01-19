@@ -8,50 +8,62 @@ Install the web driver: https://www.selenium.dev/documentation/webdriver/getting
 
 ## Getting started
 
-You will need to create a test using the testing framework of your preference, and make the test class inherit from `AutomatedTestBase`. 
-
-> **WIP**: You will need to implement the `ProvideWebDriver()` method in order to set up web driver to interact with on the automation scenario. This way of setting up the web driver still in revision and it's likely to be changed in next releases.
+You will need to create a test using the testing framework of your preference. 
 
 > Note that the following examples are using xUnit, but it is similar to any other testing framework.
 
 ```csharp
 public class ExampleScenarios : AutomatedTestBase
 {
-    protected override IWebDriver ProvideWebDriver() => new ChromeDriver();
+    [Fact]
+    public void SearchForATextInGoogle()
+    {
+        var builder = new AutomationScenarioBuilder(new ChromeDriver()); // you need to provide a web driver
 
-    // ...
+        builder
+            .NavigateTo("https://google.com")
+            .WithSteps<GoogleSearchSteps>(step =>
+            {
+                step.WaitUntilSearchBarIsLoaded();
+                step.ClickOnAcceptTermsAndConditions();
+                step.Search("This is fine gif");
+            });
+
+        AutomationScenarioRunner.Run(builder);
+    }
 }
 ```
 
-Then to create an automation scenario, you will need to create a test method inside your test class, and use the method `RunAutomatedTest` to setup the steps in the scenario. 
+The builder will let you enqueue steps to define the automation scenario. Then you can **build and run** the automation scenario and a test report with all the execution information will be returned as an execution result.
 
-The `RunAutomatedTest` method will create an instance of the AutomationScenarioBuilder and then invoke the setup function passing the builder to enqueue the steps into it. Then the automation scenario will be executed and a test report will be logged in the console.
+It's recommended to use `AutomationScenarioRunner` to run and handle the execution of your scenario. However you can ejecute `builder.BuildAndRun()` to handle test execution report manually, logging the summary, etc.
 
 ```csharp
 [Fact]
 public void SearchForATextInGoogle()
 {
-    RunAutomatedTest(builder =>
-    {
-        builder
-            .NavigateTo("https://google.com")
-            .WaitUntilVisible(By.Id("webElementId"))
-            .WithStep(
-                description: $"Some step description",
-                selectionPredicate: webDriver => webDriver.FindElement(By.Id("elementId")),
-                action: webElement => { webElement.SendKeys("Some input"); }
-            )
-            .WithStep(
-                description: $"Some other step description",
-                selectionPredicate: webDriver => webDriver.FindElements(By.ClassName("elementClassName")),
-                action: webElements => 
-                { 
-                    Assert.NotEmpty(webElements);
-                    // ...
-                }
-            );
-        });
-    }
+    var builder = new AutomationScenarioBuilder(ProvideWebDriver());
+
+    builder
+        .NavigateTo("https://google.com")
+        .WaitUntilVisible(By.Id("webElementId"))
+        .WithStep(
+            description: $"Some step description",
+            selectionPredicate: webDriver => webDriver.FindElement(By.Id("elementId")),
+            action: webElement => { webElement.SendKeys("Some input"); }
+        )
+        .WithStep(
+            description: $"Some other step description",
+            selectionPredicate: webDriver => webDriver.FindElements(By.ClassName("elementClassName")),
+            action: webElements => 
+            { 
+                Assert.NotEmpty(webElements);
+                // ...
+            }
+        );
+    });
+
+    AutomationScenarioRunner.Run(builder);
 }
 ```
 
